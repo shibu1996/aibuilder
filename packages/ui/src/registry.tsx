@@ -40,3 +40,4 @@ export { default as HeroClassic } from "./components/HeroClassic";
 export { default as HeroSplit } from "./components/HeroSplit";
 export { default as CTASection } from "./components/CTASection";
 export { default as ProductGrid } from "./components/product/ProductGrid";
+export { default as Calendar } from "./components/Calendar";

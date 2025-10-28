@@ -9,17 +9,17 @@ export default function HeroSplit({title="Split Hero", text="Explain benefits", 
   };
 
   return (
-    <section style={{padding:"40px 0"}}>
+    <section className="hero-section">
       <div style={{maxWidth:1120, margin:"0 auto", padding:"0 16px", display:"grid", gridTemplateColumns:"1fr 1fr", gap:24}}>
         <div>
           <h2
-            style={{margin:"8px 0", fontSize:32, fontWeight:900}}
+            className="hero-title"
             contentEditable={isSelected}
             suppressContentEditableWarning
             onBlur={(e)=> save('title', (e.currentTarget as HTMLElement).innerText)}
           >{title}</h2>
           <p
-            style={{color:"#6b7280"}}
+            className="hero-subtitle"
             contentEditable={isSelected}
             suppressContentEditableWarning
             onBlur={(e)=> save('text', (e.currentTarget as HTMLElement).innerText)}

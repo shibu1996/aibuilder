@@ -23,6 +23,7 @@ export default function Palette() {
       <TemplateItem type="TermsConditions" />
       <TemplateItem type="ListBlogs" />
       <TemplateItem type="NewBlogs" />
+      <TemplateItem type="Calendar" />
     </div>
   );
 }

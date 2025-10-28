@@ -65,16 +65,13 @@ export default function NewBlogs({
   }, [projectId]);
 
   return (
-    <section className="py-8" style={{ backgroundColor: surface }}>
-      
-      
+    <section className="calendar-section">
       <div className="container mx-auto px-4">
         <h2
           contentEditable={isSelected}
           suppressContentEditableWarning
           onBlur={e => save("title", e.currentTarget.innerText)}
-          className="text-2xl font-bold mb-6"
-          style={{ color: accent }}
+          className="calendar-title text-2xl font-bold mb-6"
         >
           {title}
         </h2>

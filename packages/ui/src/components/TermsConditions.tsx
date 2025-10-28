@@ -58,15 +58,14 @@ export default function TermsConditions({
   }, [projectId]);
 
   return (
-    <section className="py-8 relative" style={{ backgroundColor: surface }}>
+    <section className="calendar-section">
       <div className="container mx-auto px-4">
         <div className="text-center max-w-3xl mx-auto mb-8">
           <h2
             contentEditable={isSelected}
             suppressContentEditableWarning
             onBlur={(e) => save("title", e.currentTarget.innerText)}
-            className="text-3xl font-bold mb-4"
-            style={{ color: accent }}
+            className="calendar-title text-3xl font-bold mb-4"
           >
             {title}
           </h2>
@@ -74,7 +73,7 @@ export default function TermsConditions({
             contentEditable={isSelected}
             suppressContentEditableWarning
             onBlur={(e) => save("subtitle", e.currentTarget.innerText)}
-            className="text-gray-600"
+            className="text-description"
           >
             {subtitle}
           </p>

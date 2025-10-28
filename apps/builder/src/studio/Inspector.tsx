@@ -1,11 +1,54 @@
 import React from "react";
 import { useStudio } from "./store";
+import { useTheme, type ThemeName, type FontName } from "@ui/blocks";
 
 export default function Inspector() {
-  const { nodes, selectedId, updateSelectedProps } = useStudio();
+  const { nodes, selectedId, updateSelectedProps, setTheme, theme, setFont, font } = useStudio();
   const { removeNode } = useStudio();
+  const { setTheme: setGlobalTheme, setFont: setGlobalFont } = useTheme();
   const sel = nodes.find(n => n.id === selectedId);
-  if (!sel) return <div style={{ color: "#64748b" }}>Select a block to edit props.</div>;
+
+  const handleThemeChange = (newTheme: ThemeName) => {
+    setTheme(newTheme);
+    setGlobalTheme(newTheme);
+  };
+
+  const handleFontChange = (newFont: FontName) => {
+    setFont(newFont);
+    setGlobalFont(newFont);
+  };
+
+  if (!sel) return (
+    <div>
+      <h3>Inspector</h3>
+      <div style={{ color: "#64748b", marginBottom: 16 }}>Select a block to edit props.</div>
+
+      <h4>Theme</h4>
+      <select
+        value={theme}
+        onChange={(e) => handleThemeChange(e.target.value as ThemeName)}
+        style={{ width: "100%", marginBottom: 8 }}
+      >
+        <option value="crimson-jet">Crimson Jet</option>
+        <option value="indigo-sand">Indigo Sand</option>
+        <option value="citrus-navy">Citrus Navy</option>
+      </select>
+
+      <h4>Font Family</h4>
+      <select
+        value={font}
+        onChange={(e) => handleFontChange(e.target.value as FontName)}
+        style={{ width: "100%", marginBottom: 8 }}
+      >
+        <option value="inter">Inter</option>
+        <option value="roboto">Roboto</option>
+        <option value="open-sans">Open Sans</option>
+        <option value="poppins">Poppins</option>
+        <option value="lato">Lato</option>
+        <option value="montserrat">Montserrat</option>
+      </select>
+    </div>
+  );
 
   const on = (key: string) => (e: React.ChangeEvent<HTMLInputElement>) =>
     updateSelectedProps({ [key]: e.target.value });

@@ -25,10 +25,10 @@ export default function SimpleSection({
   const save = (k: string, v: string) => { if (__studio?.updateNodeProps && __nodeId) __studio.updateNodeProps(__nodeId, { [k]: v }); };
 
   return (
-    <section style={{ padding: 48, backgroundImage: `url(${bg})`, backgroundSize: "cover", backgroundPosition: "center", color: "#fff", borderRadius: 12 }}>
-      <div style={{ maxWidth: 1120, margin: "0 auto", padding: "0 16px", textAlign: "center", background: "rgba(0,0,0,0.35)", paddingTop: 32, paddingBottom: 32, borderRadius: 8 }}>
-        <h2 contentEditable={isSelected} suppressContentEditableWarning onBlur={(e)=> save("heading", (e.currentTarget as HTMLElement).innerText)} style={{ margin: 0, fontSize: 32, fontWeight: 800 }}>{heading}</h2>
-        <p contentEditable={isSelected} suppressContentEditableWarning onBlur={(e)=> save("subheading", (e.currentTarget as HTMLElement).innerText)} style={{ marginTop: 8, opacity: 0.9 }}>{subheading}</p>
+    <section className="cta-section" style={{ backgroundImage: `url(${bg})` }}>
+      <div className="cta-content">
+        <h2 className="cta-title" contentEditable={isSelected} suppressContentEditableWarning onBlur={(e)=> save("heading", (e.currentTarget as HTMLElement).innerText)}>{heading}</h2>
+        <p className="cta-subtitle" contentEditable={isSelected} suppressContentEditableWarning onBlur={(e)=> save("subheading", (e.currentTarget as HTMLElement).innerText)}>{subheading}</p>
       </div>
     </section>
   );

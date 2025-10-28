@@ -10,8 +10,7 @@ export const template = {
   subtitle: "Fast friendly service",
   buttonLabel: "Book Now",
   buttonHref: "/book",
-  bg: "https://picsum.photos/1200/500",
-  accent: "#06b6d4"
+  bg: "https://picsum.photos/1200/500"
 };
 
 export default function NewCTA({
@@ -20,7 +19,6 @@ export default function NewCTA({
   buttonLabel = template.buttonLabel,
   buttonHref = template.buttonHref,
   bg = template.bg,
-  accent = template.accent,
   __studio,
   __nodeId
 }: {
@@ -29,7 +27,6 @@ export default function NewCTA({
   buttonLabel?: string;
   buttonHref?: string;
   bg?: string;
-  accent?: string;
   __studio?: any;
   __nodeId?: string;
 }) {
@@ -39,13 +36,13 @@ export default function NewCTA({
   };
 
   return (
-    <section style={{ padding: 48, backgroundImage: `url(${bg})`, backgroundSize: "cover", backgroundPosition: "center", borderRadius: 12 }}>
-      <div style={{ maxWidth: 1120, margin: "0 auto", padding: "0 16px", textAlign: "center", background: "rgba(0,0,0,0.35)", paddingTop: 32, paddingBottom: 32, borderRadius: 8, color: "#fff" }}>
+    <section className="cta-section" style={{ backgroundImage: `url(${bg})` }}>
+      <div className="cta-content">
         <h2
           contentEditable={isSelected}
           suppressContentEditableWarning
           onBlur={(e) => save("title", (e.currentTarget as HTMLElement).innerText)}
-          style={{ margin: 0, fontSize: 32, fontWeight: 800 }}
+          className="cta-title"
         >
           {title}
         </h2>
@@ -54,13 +51,13 @@ export default function NewCTA({
           contentEditable={isSelected}
           suppressContentEditableWarning
           onBlur={(e) => save("subtitle", (e.currentTarget as HTMLElement).innerText)}
-          style={{ marginTop: 8, opacity: 0.95 }}
+          className="cta-subtitle"
         >
           {subtitle}
         </p>
 
         <div style={{ marginTop: 20 }}>
-          <a href={buttonHref} style={{ display: "inline-block", padding: "14px 24px", borderRadius: 10, background: accent, color: "#fff", textDecoration: "none", fontWeight: 800 }}>
+          <a href={buttonHref} className="cta-button">
             <span
               contentEditable={isSelected}
               suppressContentEditableWarning
