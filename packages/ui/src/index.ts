@@ -1,6 +1,5 @@
 // Export just what we need from registry.tsx
 export { registry, templates } from "./registry";
-export { default as ListBlogs } from "./components/ListBlogs";
 
 // Export theme context and provider
 export { ThemeProvider, useTheme, type ThemeName, type Theme } from "./themes/context";

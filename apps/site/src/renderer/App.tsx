@@ -20,44 +20,42 @@ const doc: PageDoc ={
     "type": "Page",
     "children": [
       {
-        "id": "CTASection_5sdbkl",
-        "type": "CTASection",
+        "id": "HeroWithBackground_deem0b",
+        "type": "HeroWithBackground",
         "props": {
-          "title": "Need help right now yeps ?",
-          "description": "Fast, friendly, and professional service. Call uouss or book online.",
-          "phoneNumber": "+1 (555) 000-0000",
-          "bookHref": "/contact",
-          "badges": [
-            "24/7 Available",
-            "Licensed & Insured",
-            "Same Day Service"
-          ]
+          "backgroundImage": "",
+          "title": "Welcome to the Future Builder!",
+          "description": "Describe your amazing product here."
         }
       },
       {
-        "id": "SimpleSection_x3dkft",
-        "type": "SimpleSection",
+        "id": "HeroWithBackground_a489gf",
+        "type": "HeroWithBackground",
         "props": {
-          "heading": "Welcome to besite",
-          "subheading": "A concise description sgoes here",
-          "bg": "https://picsum.photos/1200/400"
-        }
-      },
-      {
-        "id": "ProductGrid_iw5nw7",
-        "type": "ProductGrid",
-        "props": {
-          "dataUrl": "https://dummyjson.com/products",
-          "limit": 30,
-          "columns": 21,
-          "variant": "D",
-          "title": "Popular Products",
-          "subtitle": "Loaded from dummyjson.com"
+          "backgroundImage": "",
+          "title": "Welcome to the Future Builder!",
+          "description": "Describe your amazing product here."
+        },
+        "elements": {
+          "title": {
+            "props": {
+              "text": "how are you bro are you okay or not"
+            },
+            "style": {
+              "color": "black",
+              "fontSize": 24,
+              "fontWeight": "bold",
+              "padding": 55,
+              "margin": 54,
+              "gap": 54,
+              "textAlign": ""
+            }
+          }
         }
       }
     ]
   }
-};
+}
 
 export default function App(){
   return (
