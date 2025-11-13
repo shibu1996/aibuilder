@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useMemo } from "react";
 
 export type HeroWithBackgroundProps = {
   backgroundImage?: string;
@@ -43,20 +43,24 @@ export default function HeroWithBackground(props: HeroWithBackgroundProps) {
       .catch(() => {});
   }, []);
 
-  // Resolve content: defaults → incoming props → API (API wins)
-  const resolved = {
+  // Resolve content: defaults → incoming props → API (API wins) - but only for content, not styles
+  const resolved = useMemo(() => ({
     ...defaultProps,
     ...props,
-    ...(api || {}),
-  };
+    // Only use API for content (title, description, backgroundImage), NOT styles
+    title: api?.title || props.title || defaultProps.title,
+    description: api?.description || props.description || defaultProps.description,
+    backgroundImage: api?.backgroundImage || props.backgroundImage || defaultProps.backgroundImage,
+  }), [api, props.title, props.description, props.backgroundImage]);
 
   const isElSelected = (elId: string) => __studio?.selectedEl && __studio.selectedEl.nodeId === __nodeId && __studio.selectedEl.elId === elId;
   const getElStyle = (elId: string) => (__studio?.getElementStyle ? __studio.getElementStyle(__nodeId, elId) : undefined) || {};
   const getElProps = (elId: string) => (__studio?.getElementProps ? __studio.getElementProps(__nodeId, elId) : undefined) || {};
 
-  const sectionStyle: React.CSSProperties = {
+  // Fixed styles - never change, never use API styles
+  const sectionStyle: React.CSSProperties = useMemo(() => ({
     position: "relative",
-    minHeight: 340,
+    minHeight: 420,
     display: "flex",
     flexDirection: "column",
     justifyContent: "center",
@@ -66,41 +70,41 @@ export default function HeroWithBackground(props: HeroWithBackgroundProps) {
       : "#e0e7ff",
     color: "#1e293b",
     textAlign: "center",
-    padding: 64,
+    padding: "72px 40px",
     overflow: "hidden",
-    ...(api?.styles?.section || {}),
     ...(props.style || {}),
     outline: isElSelected('section') ? '2px solid #22c55e' : undefined
-  };
+  }), [resolved.backgroundImage, props.style, __studio?.selectedEl, __nodeId]);
 
-  const overlayStyle: React.CSSProperties = {
-    background: "rgba(255,255,255,0.85)",
+  const overlayStyle: React.CSSProperties = useMemo(() => ({
+    background: "rgba(255,255,255,0.9)",
     display: "inline-block",
-    padding: 24,
+    padding: 28,
+    margin: "0 auto",
+    borderRadius: "8px",
     maxWidth: 600,
-    ...(api?.styles?.overlay || {}),
     ...getElStyle('overlay'),
     outline: isElSelected('overlay') ? '2px solid #22c55e' : undefined
-  };
+  }), [__studio, __nodeId]);
 
   const titleProps = getElProps('title');
-  const titleStyle: React.CSSProperties = {
-    fontSize: 38,
-    fontWeight: 700,
-    marginBottom: 18,
-    ...(api?.styles?.title || {}),
+  const titleStyle: React.CSSProperties = useMemo(() => ({
+    fontSize: "2.5rem",
+    fontWeight: 800,
+    color: "#0f172a",
+    marginBottom: 20,
     ...getElStyle('title'),
     outline: isElSelected('title') ? '2px solid #22c55e' : undefined
-  };
+  }), [__studio, __nodeId]);
 
   const descriptionProps = getElProps('description');
-  const descriptionStyle: React.CSSProperties = {
-    fontSize: 20,
+  const descriptionStyle: React.CSSProperties = useMemo(() => ({
+    fontSize: "1.125rem",
+    color: "#334155",
     marginBottom: 28,
-    ...(api?.styles?.description || {}),
     ...getElStyle('description'),
     outline: isElSelected('description') ? '2px solid #22c55e' : undefined
-  };
+  }), [__studio, __nodeId]);
 
   return (
     <section

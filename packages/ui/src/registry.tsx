@@ -1,5 +1,7 @@
 import type React from "react";
 import HeroWithBackground from "./components/Hero/HeroWithBackground";
+import AllElementsSection from "./components/Hero/AllElementsSection";
+import FeaturesSection from "./components/Hero/FeaturesSection";
 
 // Types
 type ComponentTemplate = {
@@ -32,5 +34,7 @@ for (const path in modules) {
 }
 // Ensure manual mapping for HeroWithBackground
 registry["HeroWithBackground"] = HeroWithBackground;
+registry["AllElementsSection"] = AllElementsSection;
+registry["FeaturesSection"] = FeaturesSection;
 
 // Re-export individual components for convenience
